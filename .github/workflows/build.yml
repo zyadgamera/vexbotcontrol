@@ -1,0 +1,43 @@
+name: Build VexBotControl
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14'
+      - name: Arrange files and write Gradle config
+        run: |
+          mkdir -p src/main/java/dev/vbc src/main/resources
+          cp VBC.java src/main/java/dev/vbc/VBC.java
+          cp plugin.yml actions.yml src/main/resources/
+          cat > settings.gradle.kts <<'GRADLE'
+          rootProject.name = "VexBotControl"
+          GRADLE
+          cat > build.gradle.kts <<'GRADLE'
+          plugins { java }
+          group = "dev.vbc"
+          version = "1.0.0"
+          repositories {
+              mavenCentral()
+              maven("https://repo.papermc.io/repository/maven-public/")
+          }
+          dependencies {
+              compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
+          }
+          java { toolchain { languageVersion.set(JavaLanguageVersion.of(21)) } }
+          GRADLE
+      - name: Build
+        run: gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VexBotControl-jar
+          path: build/libs/*.jar
