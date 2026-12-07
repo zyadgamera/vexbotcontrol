@@ -1,0 +1,16 @@
+name: VexBotControl
+version: '1.0.0'
+main: dev.vbc.VBC
+api-version: '1.21'
+description: Menu and keybind control layer for the VexBot plugin
+softdepend: [VexBot]
+commands:
+  vbc:
+    description: Open VexBot Control
+    aliases: [vexbotcontrol]
+    permission: vbc.use
+    usage: /vbc
+permissions:
+  vbc.use:
+    description: Use VexBot Control menus and keybinds
+    default: op

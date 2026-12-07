@@ -1,0 +1,329 @@
+# VexBot Control action catalog.
+# Edit freely, then run /vbc reload. {team} {bot} {player} {kit} {text} {number} are asked for when you run an action.
+# "@me" is replaced by your own name. "off" makes an action toggleable (needed for Toggle keybinds).
+# verified: true  = this syntax matches the command tree / usage text in the VexBot 3.2.34 jar (not yet tested in game).
+# verified: false = a guess; test it in game and fix the line if needed.
+actions:
+  spawn_bot:
+    name: Spawn bot
+    category: Bots
+    description: Spawn a bot with a name
+    on: "vexbot spawn {bot}"
+    verified: true
+  kill_bots:
+    name: Remove all bots
+    category: Bots
+    description: Run /vexbot kill
+    on: "vexbot kill"
+    verified: true
+  kill_bot:
+    name: Remove one bot
+    category: Bots
+    on: "vexbot kill {bot}"
+    verified: true
+  follow_bot:
+    name: Bot follow player
+    category: Movement
+    description: A bot follows a player (OFF = stop)
+    on: "vexbot follow {bot} {player}"
+    off: "vexbot follow {bot} stop"
+    verified: true
+  goto_bot:
+    name: Bot go to position
+    category: Movement
+    description: Position as x y z (OFF = stop)
+    on: "vexbot goto {bot} {pos}"
+    off: "vexbot goto {bot} stop"
+    verified: true
+  hide_bot:
+    name: Hide bot
+    category: Bots
+    description: Hide a bot (OFF = stop hiding)
+    on: "vexbot hide {bot}"
+    off: "vexbot hide {bot} stop"
+    verified: true
+  wander_bot:
+    name: Bot wander
+    category: Movement
+    description: Bot wanders within a radius (OFF = stop)
+    on: "vexbot wander {bot} {number}"
+    off: "vexbot wander {bot} stop"
+    verified: true
+  movement_unfreeze:
+    name: Unfreeze movement
+    category: Movement
+    description: Resume bot movement
+    on: "vexbot movement unfreeze"
+    off: "vexbot movement freeze"
+    verified: true
+  team_create:
+    name: Create team
+    category: Teams
+    description: Create a team
+    on: "vexbot team create {team}"
+    verified: true
+  team_members:
+    name: Team members
+    category: Teams
+    description: Show members of a team
+    on: "vexbot team {team} members"
+    verified: true
+  team_names:
+    name: Team names
+    category: Teams
+    description: Show the names in a team
+    on: "vexbot team {team} names"
+    verified: true
+  team_massspawn:
+    name: Team mass spawn
+    category: Teams
+    description: Spawn bots into a team with random gear (needs advancedspawn on)
+    on: "vexbot team {team} massspawn {number} randomgear"
+    verified: true
+  team_spread_out:
+    name: Team spread out
+    category: Teams
+    description: Toggle spread-out for a team
+    on: "vexbot team {team} spread-out true"
+    off: "vexbot team {team} spread-out false"
+    verified: true
+  team_follow:
+    name: Team follow
+    category: Movement
+    description: Team follows a player or bot (OFF = stop)
+    on: "vexbot teamfollow {team} {player}"
+    off: "vexbot teamfollow {team} stop"
+    verified: true
+  team_follow_formation:
+    name: Team follow in formation
+    category: Movement
+    description: Formation is one of NONE COLUMN LINE ROWS TRIANGLE GRID SQUARE CIRCLE HEXAGON WALL
+    on: "vexbot teamfollow {team} {player} {formation}"
+    off: "vexbot teamfollow {team} stop"
+    verified: true
+  team_hide:
+    name: Team hide
+    category: Teams
+    description: Hide a team
+    on: "vexbot teamhide {team}"
+    off: "vexbot teamhide {team} stop"
+    verified: true
+  team_tp:
+    name: Team teleport
+    category: Movement
+    description: Teleport a team to a position (x y z)
+    on: "vexbot teamtp {team} {pos}"
+    verified: true
+  team_goto:
+    name: Team go to
+    category: Movement
+    description: Send a team to a position x y z (OFF = stop)
+    on: "vexbot teamgoto {team} {pos}"
+    off: "vexbot teamgoto {team} stop"
+    verified: true
+  team_join:
+    name: Add player/bot to team
+    category: Teams
+    on: "vexbot teamjoin {team} {player}"
+    verified: true
+  team_leave:
+    name: Remove player/bot from team
+    category: Teams
+    on: "vexbot teamleave {player}"
+    verified: true
+  difficulty_set:
+    name: Set difficulty knob
+    category: Behaviour
+    description: /vexbot difficulty <knob> <value>
+    on: "vexbot difficulty {text} {number}"
+    verified: true
+  difficulty_list:
+    name: List difficulty knobs
+    category: Behaviour
+    on: "vexbot difficulty list"
+    verified: true
+  techniques_list:
+    name: List techniques
+    category: Behaviour
+    on: "vexbot techniques list"
+    verified: true
+  technique_toggle:
+    name: Toggle a technique
+    category: Behaviour
+    description: Enter a technique name from the list
+    on: "vexbot techniques {text} on"
+    off: "vexbot techniques {text} off"
+    verified: true
+  playstyle_chance:
+    name: Random playstyle chance
+    category: Behaviour
+    on: "vexbot randomplaystylechances {text} {number}"
+    verified: true
+  set_voicelines:
+    name: Voice lines
+    category: Settings
+    on: "vexbot settings voicelines on"
+    off: "vexbot settings voicelines off"
+    verified: true
+  set_retreat:
+    name: Retreat when low
+    category: Settings
+    on: "vexbot settings retreat on"
+    off: "vexbot settings retreat off"
+    verified: true
+  set_lagminimizer:
+    name: Lag minimizer
+    category: Settings
+    on: "vexbot settings lagminimizer on"
+    off: "vexbot settings lagminimizer off"
+    verified: true
+  set_stats:
+    name: Stats
+    category: Settings
+    on: "vexbot settings stats on"
+    off: "vexbot settings stats off"
+    verified: true
+  set_targetbots:
+    name: Bots target bots
+    category: Settings
+    on: "vexbot settings targetbots on"
+    off: "vexbot settings targetbots off"
+    verified: true
+  set_vexnav:
+    name: VexNav
+    category: Settings
+    on: "vexbot settings vexnav true"
+    off: "vexbot settings vexnav false"
+    verified: true
+  set_botdontleave:
+    name: Bots do not leave
+    category: Settings
+    on: "vexbot settings botdontleave on"
+    off: "vexbot settings botdontleave off"
+    verified: true
+  set_botleaveondeath:
+    name: Bots leave on death
+    category: Settings
+    on: "vexbot settings botleaveondeath true"
+    off: "vexbot settings botleaveondeath false"
+    verified: true
+  set_advancedspawn:
+    name: Advanced spawn
+    category: Settings
+    on: "vexbot settings advancedspawn true"
+    off: "vexbot settings advancedspawn false"
+    verified: true
+  set_enderchestregear:
+    name: Enderchest regear
+    category: Settings
+    on: "vexbot settings enderchestregear true"
+    off: "vexbot settings enderchestregear false"
+    verified: true
+  set_generic:
+    name: Set any setting
+    category: Settings
+    description: /vexbot settings <setting> <value>
+    on: "vexbot settings {text} {number}"
+    verified: true
+  settings_list:
+    name: List all settings
+    category: Settings
+    on: "vexbot settings list"
+    verified: true
+  tag_toggle:
+    name: Name tags
+    category: Settings
+    on: "vexbot tag on"
+    off: "vexbot tag off"
+    verified: true
+  set_language:
+    name: Language
+    category: Settings
+    description: en es pt fr de ru zh hi auto
+    on: "vexbot language {text}"
+    verified: true
+  givekit:
+    name: Give kit
+    category: Kits
+    on: "vexbot givekit {kit} {player}"
+    verified: true
+  givekitall:
+    name: Give kit to all bots
+    category: Kits
+    on: "vexbot givekitall {kit}"
+    verified: true
+  getkitid:
+    name: Get kit share ID
+    category: Kits
+    on: "vexbot getkitid {kit}"
+    verified: true
+  kit_list:
+    name: List kits
+    category: Kits
+    on: "vexbot givekit list"
+    verified: true
+  createkit:
+    name: Create kit
+    category: Kits
+    on: "vexbot createkit {kit}"
+    verified: true
+  deletekit:
+    name: Delete kit
+    category: Kits
+    on: "vexbot deletekit {kit}"
+    verified: true
+  randomchestloot:
+    name: Random chest loot
+    category: Kits
+    on: "vexbot randomchestloot {player}"
+    verified: true
+  spawnarea_here:
+    name: Set spawn area here
+    category: Tools
+    on: "vexbot spawnarea here {number}"
+    verified: true
+  path_create:
+    name: Create path
+    category: Movement
+    on: "vexbot path create {text}"
+    verified: true
+  record_stop:
+    name: Stop recording
+    category: Tools
+    on: "vexbot record stop"
+    verified: true
+  ffa_start:
+    name: Start FFA
+    category: Tools
+    on: "vexbot ffa start"
+    verified: true
+  voicelines_reload:
+    name: Reload voice lines
+    category: Tools
+    on: "vexbot voicelines reload"
+    verified: true
+  when_list:
+    name: List triggers
+    category: Tools
+    on: "vexbot when list"
+    verified: true
+  vexbot_panel:
+    name: VexBot control panel
+    category: Panels
+    on: "vexbot control"
+    verified: true
+  vexbot_settings_gui:
+    name: VexBot settings GUI
+    category: Panels
+    on: "vexbot settings"
+    verified: true
+  extensions_list:
+    name: List extensions
+    category: Extensions
+    on: "vexbot extensions list"
+    verified: true
+  extensions_pull:
+    name: Pull extension
+    category: Extensions
+    on: "vexbot extensions pull {text}"
+    verified: true
